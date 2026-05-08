@@ -462,9 +462,11 @@ if(!$user){
                         </a>
                     </div>
                     <div class="action-card">
+                         <a href="carte.php" style="text-decoration: none;"> 
                         <div class="action-icon">💳</div>
                         <h3>Paiements par carte</h3>
                         <p>Paiements en utilisons la carte</p>
+                        </a>
                     </div>
                 </div>
             </div>

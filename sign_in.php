@@ -216,7 +216,7 @@
                     </script>
                     <div class="form-group" style="position: relative;">
                         <label for="repassword">Confirmer le mot de passe</label>
-                        <input type="repassword" id="repassword" name="repassword" class="form-control">
+                        <input type="password" id="repassword" name="repassword" class="form-control">
                         <span style="color:red"><?php echo $repassword_error ?? ""; ?></span>
                          <button type="button" 
                                 id="togglePassword"

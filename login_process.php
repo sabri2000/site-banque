@@ -78,10 +78,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     
     if (empty(trim($_POST["password"]))) {
         $password_error = "Le mot de passe est obligatoire !";
-        log_security('LOGIN_ATTEMPT_EMPTY_PASSWORD');
     } elseif (strlen($_POST["password"]) < 8) {
         $password_error = "Le mot de passe doit contenir au moins 8 caractères !";
-        log_security('LOGIN_ATTEMPT_PASSWORD_TOO_SHORT' );
     }
     
     // Si validation réussie

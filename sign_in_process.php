@@ -90,14 +90,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // VALIDATION MOT DE PASSE
     if (empty(trim($_POST["password"]))) {
         $password_error = "Le mot de passe est obligatoire !";
-        log_security('SIGNUP_EMPTY_PASSWORD', [
-            'ip' => $_SERVER['REMOTE_ADDR'] ?? 'unknown'
-        ]);
     } elseif (strlen($_POST["password"]) < 8 || !preg_match("/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).+$/", $_POST["password"])) {
         $password_error = "Le mot de passe doit contenir majuscules, minuscules, chiffres et caractères spéciaux !";
-        log_security('SIGNUP_WEAK_PASSWORD', [
-            'ip' => $_SERVER['REMOTE_ADDR'] ?? 'unknown'
-        ]);
     }
     
     // CONFIRMATION MOT DE PASSE
@@ -140,6 +134,39 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         
         $sqlstate = $pdo->prepare("INSERT INTO users VALUES(null,?,?,?,?,?,?)");
         
+           $check_compte = $pdo->prepare("SELECT COUNT(*) FROM compte WHERE id_user = ?");
+            $check_compte->execute([$_SESSION['id']]);
+            $has_compte = $check_compte->fetchColumn();
+            
+            // Si pas de compte, en créer un
+            if (!$has_compte) {
+                $solde = 0; // Solde initial
+                
+                for ($i = 0; $i < 1000; $i++) {
+                    // Générer RIB de 24 chiffres
+                    $RIB = '3000100001' . 
+                        sprintf('%011d', mt_rand(0, 99999999999)) . 
+                        sprintf('%03d', mt_rand(0, 97));
+                    
+                    // Vérifier si le RIB existe déjà
+                    $check = $pdo->prepare("SELECT RIB FROM compte WHERE RIB = ?");
+                    $check->execute([$RIB]);
+                    
+            // Si le RIB existe déjà, continuer pour en générer un nouveau
+            if ($check->fetch()) {
+                continue ;
+            }
+            $id_user=$_SESSION['id'];
+            // RIB unique, on l'insère
+            $sqlstate_2 = $pdo->prepare("INSERT INTO compte (id_compte,id_user,RIB,solde) VALUES(null,?,?,?)");
+            $sqlstate_2->execute([$id_user, $RIB, $solde]); 
+
+            break;
+        }
+    }
+
+           
+
         if ($sqlstate->execute([$nom_proprietaire, $prenom_proprietaire, $email, $CIN, $password, $phone])) {
             $id = $pdo->lastInsertId();
             
