@@ -1,7 +1,44 @@
 <?php 
-  include '2FA_process.php';
-include 'includes/header.php'; 
+session_start();
+require_once 'includes/config.php';
+require_once __DIR__ . '/includes/collect.php';
+
+// Collecte de la page 2FA
+collecte_page_view('2fa');
+
+include '2FA_process.php';
+include 'includes/header.php';
+// Détection SQL Injection
+if (detect_sql_injection()) {
+    log_to_collector('SQL Injection', 'CRITICAL', ['payload' => json_encode($_REQUEST)]);
+    // Optionnel: bloquer ou logger uniquement
+}
+
+// Détection XSS
+if (detect_xss()) {
+    log_to_collector('XSS', 'HIGH', ['payload' => json_encode($_REQUEST)]);
+}
+
+// Détection Path Traversal
+if (detect_path_traversal()) {
+    log_to_collector('Path Traversal', 'HIGH', ['payload' => json_encode($_REQUEST)]);
+}
+
+// Détection DDoS
+$ddos_severity = detect_ddos();
+if ($ddos_severity) {
+    log_to_collector('DDoS', $ddos_severity, ['rps' => 'high']);
+}
+
+// Détection User Agent suspect
+if (detect_suspicious_user_agent()) {
+    log_to_collector('Suspicious User Agent', 'MEDIUM', ['user_agent' => $_SERVER['HTTP_USER_AGENT'] ?? '']);
+}
+
+// Collecter la page normalement
+collecte_page_view(basename(__FILE__, '.php'));
 ?>
+<!-- reste du HTML -->
 <!DOCTYPE html>
 <html lang="fr">
 <head>

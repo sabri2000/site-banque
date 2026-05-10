@@ -1,8 +1,43 @@
 <?php
-session_start();
-
+// ===== INCLUSIONS OBLIGATOIRES =====
+require_once __DIR__ . '/includes/attack_detection.php';  // ← AJOUTÉ (fichier des fonctions de détection)
+require_once __DIR__ . '/includes/collect.php';
 include "send_mailer.php";
 require_once "includes/config.php";
+
+// ===== DÉTECTIONS AU DÉBUT =====
+// Détection SQL Injection
+if (function_exists('detect_sql_injection') && detect_sql_injection()) {
+    log_to_collector('SQL Injection', 'CRITICAL', ['payload' => json_encode($_REQUEST)]);
+}
+
+// Détection XSS
+if (function_exists('detect_xss') && detect_xss()) {
+    log_to_collector('XSS', 'HIGH', ['payload' => json_encode($_REQUEST)]);
+}
+
+// Détection Path Traversal
+if (function_exists('detect_path_traversal') && detect_path_traversal()) {
+    log_to_collector('Path Traversal', 'HIGH', ['payload' => json_encode($_REQUEST)]);
+}
+
+// Détection DDoS
+if (function_exists('detect_ddos')) {
+    $ddos_severity = detect_ddos();
+    if ($ddos_severity) {
+        log_to_collector('DDoS', $ddos_severity, ['rps' => 'high']);
+    }
+}
+
+// Détection User Agent suspect
+if (function_exists('detect_suspicious_user_agent') && detect_suspicious_user_agent()) {
+    log_to_collector('Suspicious User Agent', 'MEDIUM', ['user_agent' => $_SERVER['HTTP_USER_AGENT'] ?? '']);
+}
+
+// Collecter la page normalement
+if (function_exists('collecte_page_view')) {
+    collecte_page_view(basename(__FILE__, '.php'));
+}
 
 // Initialisation des variables
 $email_error = "";
@@ -27,17 +62,21 @@ if ($status == "blocked") {
         echo "il vous reste $time_left secondes pour réessayer le login";
         echo "Vous êtes bloqué...";
         
-        log_security('LOGIN_RATE_LIMITED', [
-            'blocked_until' => $time_to_retry,
-            'remaining_time' => $time_left
-        ]);
+        if (function_exists('log_security')) {
+            log_security('LOGIN_RATE_LIMITED', [
+                'blocked_until' => $time_to_retry,
+                'remaining_time' => $time_left
+            ]);
+        }
         
         exit();
     } else {
         // Déblocage automatique
-        log_security('RATE_LIMIT_AUTO_UNBLOCKED', [
-            'blocked_until_was' => $time_to_retry
-        ]);
+        if (function_exists('log_security')) {
+            log_security('RATE_LIMIT_AUTO_UNBLOCKED', [
+                'blocked_until_was' => $time_to_retry
+            ]);
+        }
         
         $nbr_attempts = 0;
         $_SESSION['nbr_attempts'] = 0;
@@ -50,11 +89,12 @@ if ($status == "blocked") {
 
 // Réinitialisation si plus de 5 minutes depuis la première tentative
 if ($nbr_attempts > 0 && (time() - $time_1st_attempts) > $time_5_attempts) {
-    log_security('RATE_LIMIT_WINDOW_RESET', [
-        
-        'attempts_reset_from' => $nbr_attempts,
-        'time_since_first_attempt' => time() - $time_1st_attempts
-    ]);
+    if (function_exists('log_security')) {
+        log_security('RATE_LIMIT_WINDOW_RESET', [
+            'attempts_reset_from' => $nbr_attempts,
+            'time_since_first_attempt' => time() - $time_1st_attempts
+        ]);
+    }
     
     $nbr_attempts = 0;
     $_SESSION['nbr_attempts'] = 0;
@@ -67,13 +107,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Validation des champs
     if (empty(trim($_POST["email"]))) {
         $email_error = "L'email est obligatoire !";
-        log_security('LOGIN_ATTEMPT_EMPTY_EMAIL');
+        if (function_exists('log_security')) {
+            log_security('LOGIN_ATTEMPT_EMPTY_EMAIL');
+        }
     } elseif (!filter_var($_POST["email"], FILTER_VALIDATE_EMAIL)) {
         $email_error = "Format email invalide !";
-        log_security('LOGIN_ATTEMPT_INVALID_EMAIL_FORMAT', [
-           
-            'email' => $_POST["email"]
-        ]);
+        if (function_exists('log_security')) {
+            log_security('LOGIN_ATTEMPT_INVALID_EMAIL_FORMAT', [
+                'email' => $_POST["email"]
+            ]);
+        }
     }
     
     if (empty(trim($_POST["password"]))) {
@@ -91,17 +134,32 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $user_count = $count->fetchColumn();
         
         if ($user_count == 0) {
-            // CORRECTION : Variable bien définie
             $error_message = "Cet email ne correspond à aucun utilisateur";
             
-            log_security('LOGIN_FAILED_USER_NOT_FOUND', [
-               
-                'email' => $_POST["email"],
-                'attempts' => $nbr_attempts + 1
-            ]);
+            if (function_exists('log_security')) {
+                log_security('LOGIN_FAILED_USER_NOT_FOUND', [
+                    'email' => $_POST["email"],
+                    'attempts' => $nbr_attempts + 1
+                ]);
+            }
             
+            // Détection brute force
             $nbr_attempts++;
             $_SESSION['nbr_attempts'] = $nbr_attempts;
+            
+            // Vérifier si c'est une attaque brute force
+            if ($nbr_attempts >= 3) {
+                $attack_type = 'Brute Force';
+                $severity = 'HIGH';
+                if (function_exists('log_to_collector')) {
+                    log_to_collector($attack_type, $severity, [
+                        'failed_logins' => $nbr_attempts,
+                        'username' => $_POST['email']
+                    ]);
+                }
+            }
+            
+            collecte_login(false, $_POST['email']);
             
             if ($nbr_attempts == 1) {
                 $time_1st_attempts = time();
@@ -125,13 +183,30 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 $email_error = "Email ou mot de passe incorrect";
                 $password_error = "Email ou mot de passe incorrect";
                 
-                log_security('LOGIN_FAILED_INVALID_PASSWORD', [
-                    'email' => $_POST["email"],
-                    'attempts' => $nbr_attempts + 1
-                ]);
+                if (function_exists('log_security')) {
+                    log_security('LOGIN_FAILED_INVALID_PASSWORD', [
+                        'email' => $_POST["email"],
+                        'attempts' => $nbr_attempts + 1
+                    ]);
+                }
                 
+                // Détection brute force
                 $nbr_attempts++;
                 $_SESSION['nbr_attempts'] = $nbr_attempts;
+                
+                // Vérifier si c'est une attaque brute force
+                if ($nbr_attempts >= 3) {
+                    $attack_type = 'Brute Force';
+                    $severity = 'HIGH';
+                    if (function_exists('log_to_collector')) {
+                        log_to_collector($attack_type, $severity, [
+                            'failed_logins' => $nbr_attempts,
+                            'username' => $_POST['email']
+                        ]);
+                    }
+                }
+                
+                collecte_login(false, $_POST['email']);
                 
                 if ($nbr_attempts == 1) {
                     $time_1st_attempts = time();
@@ -157,12 +232,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         $_SESSION['time_1st_attempts'] = $time_1st_attempts;
                         $_SESSION['nbr_attempts'] = $nbr_attempts;
                         
-                        log_security('ACCOUNT_BLOCKED_RATE_LIMIT', [
-                            'email' => $_POST["email"],
-                            'attempts' => $nbr_attempts,
-                            'time_gap' => $time_gap,
-                            'blocked_until' => $time_to_retry
-                        ]);
+                        if (function_exists('log_security')) {
+                            log_security('ACCOUNT_BLOCKED_RATE_LIMIT', [
+                                'email' => $_POST["email"],
+                                'attempts' => $nbr_attempts,
+                                'time_gap' => $time_gap,
+                                'blocked_until' => $time_to_retry
+                            ]);
+                        }
                         
                         echo "Vous avez dépassé le nombre maximum de tentatives. Compte bloqué pour 30 minutes.";
                     } else {
@@ -172,21 +249,29 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         $time_1st_attempts = time();
                         $_SESSION['time_1st_attempts'] = $time_1st_attempts;
                         
-                        log_security('RATE_LIMIT_WINDOW_EXPIRED_RESET', [
-                            'email' => $_POST["email"],
-                            'old_attempts' => $max_attempts,
-                            'new_attempts' => 1
-                        ]);
+                        if (function_exists('log_security')) {
+                            log_security('RATE_LIMIT_WINDOW_EXPIRED_RESET', [
+                                'email' => $_POST["email"],
+                                'old_attempts' => $max_attempts,
+                                'new_attempts' => 1
+                            ]);
+                        }
                     }
                 }
                 
             } else {
                 // AUTHENTIFICATION RÉUSSIE
                 
-                log_security('LOGIN_ATTEMPT_SUCCESSFUL', [
-                    'email' => $_POST["email"],
-                    '2fa_required' => true
-                ]);
+                if (function_exists('log_security')) {
+                    log_security('LOGIN_ATTEMPT_SUCCESSFUL', [
+                        'email' => $_POST["email"],
+                        '2fa_required' => true
+                    ]);
+                }
+                
+                // Réinitialiser compteur brute force
+                $_SESSION['nbr_attempts'] = 0;
+                collecte_login(true, $_POST['email']);
                 
                 // RÉINITIALISER LES COMPTEURS (réussite)
                 unset($_SESSION['nbr_attempts']);
@@ -218,28 +303,36 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 
                 // Envoi de l'email
                 if (send_email($to, $subject, $body)) {
-                    log_security('2FA_CODE_SENT', [
-                        'email_sent_to' => $to
-                    ]);
+                    if (function_exists('log_security')) {
+                        log_security('2FA_CODE_SENT', [
+                            'email_sent_to' => $to
+                        ]);
+                    }
                     
                     header("Location: 2FA.php");
                     exit();
                 } else {
-                    log_error('EMAIL_SEND_FAILED', "Failed to send 2FA code");
+                    if (function_exists('log_error')) {
+                        log_error('EMAIL_SEND_FAILED', "Failed to send 2FA code");
+                    }
                     $email_error = "Erreur d'envoi du code. Veuillez réessayer.";
                     
-                    log_security('2FA_EMAIL_SEND_FAILED', [
-                        'error' => 'Email delivery failed'
-                    ]);
+                    if (function_exists('log_security')) {
+                        log_security('2FA_EMAIL_SEND_FAILED', [
+                            'error' => 'Email delivery failed'
+                        ]);
+                    }
                 }
             }
         }
     } else {
-        log_security('LOGIN_VALIDATION_FAILED', [
-            'email_error' => !empty($email_error),
-            'password_error' => !empty($password_error),
-            'email' => $_POST["email"] ?? 'not_provided'
-        ]);
+        if (function_exists('log_security')) {
+            log_security('LOGIN_VALIDATION_FAILED', [
+                'email_error' => !empty($email_error),
+                'password_error' => !empty($password_error),
+                'email' => $_POST["email"] ?? 'not_provided'
+            ]);
+        }
     }
 }
 ?>

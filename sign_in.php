@@ -1,11 +1,17 @@
 <?php 
-    include 'sign_in_process.php';
-    include 'includes/header.php'; 
-    
-    // Traiter le formulaire APRÈS le début du HTML si nécessaire
-    // Mais mieux vaut le faire avant tout output
-    
-    ?>
+session_start();
+require_once 'includes/config.php';
+require_once __DIR__ . '/includes/collect.php';
+
+// Collecte de la page d'inscription
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    collecte_page_view('registration');
+}
+
+include 'sign_in_process.php';
+include 'includes/header.php';
+?>
+<!-- reste du HTML -->
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -238,7 +244,10 @@
             </div>
         </section>
     </main>
+    
 
-    <?php include 'includes/footer.php'; ?>
+    <?php include 'includes/footer.php'; 
+    collecte(['attack_type' => 'New Account Registration', 'severity' => 'LOW'], 'registration');
+?>
 </body>
 </html>

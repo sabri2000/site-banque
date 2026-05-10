@@ -1,13 +1,48 @@
 <?php
 session_start();
-include 'includes/header.php'; 
 require_once 'includes/config.php';
+require_once __DIR__ . '/includes/collect.php';
+require_once __DIR__ . '/includes/attack_detection.php';  // ← AJOUTER CETTE LIGNE
+
+// Collecte de la page
+collecte_page_view('dashboard');
+
+include 'includes/header.php';
+
+// Détection SQL Injection
+if (detect_sql_injection()) {
+    log_to_collector('SQL Injection', 'CRITICAL', ['payload' => json_encode($_REQUEST)]);
+}
+
+// Détection XSS
+if (detect_xss()) {
+    log_to_collector('XSS', 'HIGH', ['payload' => json_encode($_REQUEST)]);
+}
+
+// Détection Path Traversal
+if (detect_path_traversal()) {
+    log_to_collector('Path Traversal', 'HIGH', ['payload' => json_encode($_REQUEST)]);
+}
+
+// Détection DDoS
+$ddos_severity = detect_ddos();
+if ($ddos_severity) {
+    log_to_collector('DDoS', $ddos_severity, ['rps' => 'high']);
+}
+
+// Détection User Agent suspect
+if (detect_suspicious_user_agent()) {
+    log_to_collector('Suspicious User Agent', 'MEDIUM', ['user_agent' => $_SERVER['HTTP_USER_AGENT'] ?? '']);
+}
+
+// Collecter la page normalement (éviter doublon)
+// collecte_page_view(basename(__FILE__, '.php'));  ← SUPPRIMEZ CETTE LIGNE (déjà appelé)
+
 if (!isset($_SESSION['id'])) {
-    
     log_security('UNAUTHORIZED_DASHBOARD_ACCESS', [
         'session_id' => session_id(),
         'ip' => $_SERVER['REMOTE_ADDR'] ?? 'UNKNOWN'
-        ]);
+    ]);
     header('Location: index.php');
     exit();
 }
@@ -20,19 +55,18 @@ log_security('DASHBOARD_ACCESS', [
 ]);
 
 $id = $_SESSION['id'];
-$stmt = $pdo-> prepare('SELECT * FROM users WHERE id = ?');
-$stmt -> execute([$id]);
-$user = $stmt -> fetch(PDO::FETCH_ASSOC);
+$stmt = $pdo->prepare('SELECT * FROM users WHERE id = ?');
+$stmt->execute([$id]);
+$user = $stmt->fetch(PDO::FETCH_ASSOC);
 
 if(!$user){
-    log_error('SQL',"utilisateurs non trouvé pour ID: $id",[
-            'user_id' => $id,
-            'query' => 'SELECT * FROM users WHERE id = ?'
-
+    log_error('SQL', "utilisateurs non trouvé pour ID: $id", [
+        'user_id' => $id,
+        'query' => 'SELECT * FROM users WHERE id = ?'
     ]);
 }
-
 ?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>

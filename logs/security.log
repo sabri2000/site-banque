@@ -134103,3 +134103,308 @@ error":false,"password_error":true,"email":"erkhissabrar@gmail.com"}
 [2026-05-06 23:36:04] [SECURITY] [IP:192.168.1.107] [USER: 3] ACCOUNT_CREATION_FAILED | {"user_id":3}
 [2026-05-06 23:36:04] [SECURITY] [IP:192.168.1.107] [USER: 3] DASHBOARD_ACCESS | {"user_id":3,"ip":"192.168.1.107"}
 [2026-05-06 23:36:39] [SECURITY] [IP:192.168.1.107] [USER: 3] DASHBOARD_ACCESS | {"user_id":3,"ip":"192.168.1.107"}
+[2026-05-08 23:49:46] [SECURITY] [IP:::1] [USER: guest] LOGIN_ATTEMPT_SUCCESSFUL | {"email":"w.sabri3107@uca.ac.ma","2fa_required":true}
+[2026-05-08 23:49:51] [SECURITY] [IP:::1] [USER: guest] 2FA_CODE_SENT | {"email_sent_to":"w.sabri3107@uca.ac.ma"}
+[2026-05-08 23:49:51] [SECURITY] [IP:::1] [USER: guest] LOGIN_ATTEMPT_SUCCESSFUL | {"email":"w.sabri3107@uca.ac.ma","2fa_required":true}
+[2026-05-08 23:49:54] [SECURITY] [IP:::1] [USER: guest] 2FA_CODE_SENT | {"email_sent_to":"w.sabri3107@uca.ac.ma"}
+[2026-05-08 23:50:28] [SECURITY] [IP:::1] [USER: 13] ACCOUNT_CREATION_FAILED | {"user_id":13}
+[2026-05-08 23:50:29] [SECURITY] [IP:::1] [USER: 13] DASHBOARD_ACCESS | {"user_id":13,"ip":"::1"}
+[2026-05-08 23:52:01] [SECURITY] [IP:::1] [USER: 13] 2FA_SESSION_INVALID | {"session_id":"2idr5e71pj2vvak463qjnsbvoq","has_code":false,"has_user_temp":false}
+[2026-05-08 23:52:03] [SECURITY] [IP:::1] [USER: 13] DASHBOARD_ACCESS | {"user_id":13,"ip":"::1"}
+[2026-05-08 23:53:54] [SECURITY] [IP:::1] [USER: guest] LOGIN_ATTEMPT_SUCCESSFUL | {"email":"w.sabri3107@uca.ac.ma","2fa_required":true}
+[2026-05-08 23:53:59] [SECURITY] [IP:::1] [USER: guest] 2FA_CODE_SENT | {"email_sent_to":"w.sabri3107@uca.ac.ma"}
+[2026-05-08 23:53:59] [SECURITY] [IP:::1] [USER: guest] LOGIN_ATTEMPT_SUCCESSFUL | {"email":"w.sabri3107@uca.ac.ma","2fa_required":true}
+[2026-05-08 23:54:02] [SECURITY] [IP:::1] [USER: guest] 2FA_CODE_SENT | {"email_sent_to":"w.sabri3107@uca.ac.ma"}
+[2026-05-08 23:54:35] [SECURITY] [IP:::1] [USER: 13] ACCOUNT_CREATION_FAILED | {"user_id":13}
+[2026-05-08 23:54:35] [SECURITY] [IP:::1] [USER: 13] DASHBOARD_ACCESS | {"user_id":13,"ip":"::1"}
+[2026-05-08 23:54:48] [SECURITY] [IP:::1] [USER: 13] TRANSFER_ATTEMPT_STARTED | {"user_id":13,"amount_input":"15","recipient_name":"walid Sophie","rib_partial":"0987****"}
+[2026-05-08 23:54:48] [SECURITY] [IP:::1] [USER: 13] TRANSFER_INVALID_RIB_FORMAT | {"user_id":13,"rib_length":27}
+[2026-05-08 23:54:48] [SECURITY] [IP:::1] [USER: 13] TRANSFER_INSUFFICIENT_BALANCE | {"user_id":13,"current_balance":"0.00","attempted_amount":15}
+[2026-05-08 23:54:48] [SECURITY] [IP:::1] [USER: 13] TRANSFER_VALIDATION_FAILED | {"user_id":13,"errors":{"nom":false,"prenom":false,"rib":true,"montant":true},"amount_attempted":15,"recipient_name":"walid Sophie"}
+[2026-05-08 23:55:26] [SECURITY] [IP:::1] [USER: 13] TRANSFER_ATTEMPT_STARTED | {"user_id":13,"amount_input":"15","recipient_name":"walid Sophie","rib_partial":"5689****"}
+[2026-05-08 23:55:26] [SECURITY] [IP:::1] [USER: 13] TRANSFER_INVALID_RIB_FORMAT | {"user_id":13,"rib_length":24}
+[2026-05-08 23:55:26] [SECURITY] [IP:::1] [USER: 13] TRANSFER_INSUFFICIENT_BALANCE | {"user_id":13,"current_balance":"0.00","attempted_amount":15}
+[2026-05-08 23:55:26] [SECURITY] [IP:::1] [USER: 13] TRANSFER_VALIDATION_FAILED | {"user_id":13,"errors":{"nom":false,"prenom":false,"rib":true,"montant":true},"amount_attempted":15,"recipient_name":"walid Sophie"}
+[2026-05-08 23:58:34] [SECURITY] [IP:::1] [USER: 13] DASHBOARD_ACCESS | {"user_id":13,"ip":"::1"}
+[2026-05-08 23:58:55] [SECURITY] [IP:::1] [USER: 13] TRANSFER_ATTEMPT_STARTED | {"user_id":13,"amount_input":"100","recipient_name":"walid Sophie","rib_partial":"5689****"}
+[2026-05-08 23:58:55] [SECURITY] [IP:::1] [USER: 13] TRANSFER_INVALID_RIB_FORMAT | {"user_id":13,"rib_length":24}
+[2026-05-08 23:58:55] [SECURITY] [IP:::1] [USER: 13] TRANSFER_VALIDATION_FAILED | {"user_id":13,"errors":{"nom":false,"prenom":false,"rib":true,"montant":false},"amount_attempted":100,"recipient_name":"walid Sophie"}
+[2026-05-09 00:00:14] [SECURITY] [IP:::1] [USER: 13] DASHBOARD_ACCESS | {"user_id":13,"ip":"::1"}
+[2026-05-09 00:00:53] [SECURITY] [IP:::1] [USER: 13] DASHBOARD_ACCESS | {"user_id":13,"ip":"::1"}
+[2026-05-09 14:42:25] [SECURITY] [IP:::1] [USER: 3] DASHBOARD_ACCESS | {"user_id":3,"ip":"::1"}
+[2026-05-09 14:42:40] [SECURITY] [IP:::1] [USER: 3] LOGIN_FAILED_USER_NOT_FOUND | {"email":"w.sabri3107@uca.ac.ma","attempts":1}
+[2026-05-09 14:42:43] [SECURITY] [IP:::1] [USER: 3] DASHBOARD_ACCESS | {"user_id":3,"ip":"::1"}
+[2026-05-09 14:43:32] [SECURITY] [IP:::1] [USER: 3] DASHBOARD_ACCESS | {"user_id":3,"ip":"::1"}
+[2026-05-09 14:46:28] [SECURITY] [IP:::1] [USER: 3] DASHBOARD_ACCESS | {"user_id":3,"ip":"::1"}
+[2026-05-09 14:46:44] [SECURITY] [IP:::1] [USER: 3] DASHBOARD_ACCESS | {"user_id":3,"ip":"::1"}
+[2026-05-09 14:46:52] [SECURITY] [IP:::1] [USER: 3] DASHBOARD_ACCESS | {"user_id":3,"ip":"::1"}
+[2026-05-09 14:47:42] [SECURITY] [IP:::1] [USER: 3] DASHBOARD_ACCESS | {"user_id":3,"ip":"::1"}
+[2026-05-09 14:49:07] [SECURITY] [IP:::1] [USER: guest] SIGNUP_INVALID_CIN | {"CIN":"w.sabri3107@uca.ac.ma","ip":"::1"}
+[2026-05-09 14:49:07] [SECURITY] [IP:::1] [USER: guest] SIGNUP_VALIDATION_FAILED | {"email":"w.sabri3107@uca.ac.ma","errors":["CIN"],"ip":"::1"}
+[2026-05-09 14:49:13] [SECURITY] [IP:::1] [USER: guest] LOGIN_FAILED_USER_NOT_FOUND | {"email":"w.sabri3107@uca.ac.ma","attempts":1}
+[2026-05-09 14:49:34] [SECURITY] [IP:::1] [USER: guest] SIGNUP_INVALID_CIN | {"CIN":"w.sabri3107@uca.ac.ma","ip":"::1"}
+[2026-05-09 14:49:34] [SECURITY] [IP:::1] [USER: guest] SIGNUP_VALIDATION_FAILED | {"email":"w.sabri3107@uca.ac.ma","errors":["CIN"],"ip":"::1"}
+[2026-05-09 14:50:43] [SECURITY] [IP:::1] [USER: guest] SIGNUP_ATTEMPT | {"email_partial":"sab***","ip":"::1"}
+[2026-05-09 14:50:43] [SECURITY] [IP:::1] [USER: guest] NEW_USER_REGISTERED | {"user_id":"18","email_partial":"sab***","cin_partial":"AB***","ip":"::1"}
+[2026-05-09 14:50:46] [SECURITY] [IP:::1] [USER: guest] LOGIN_ATTEMPT_SUCCESSFUL | {"email":"sabriws70@gmail.com","2fa_required":true}
+[2026-05-09 14:50:50] [SECURITY] [IP:::1] [USER: guest] 2FA_CODE_SENT | {"email_sent_to":"sabriws70@gmail.com"}
+[2026-05-09 15:05:20] [SECURITY] [IP:::1] [USER: guest] LOGIN_ATTEMPT_SUCCESSFUL | {"email":"sabriws70@gmail.com","2fa_required":true}
+[2026-05-09 15:05:23] [SECURITY] [IP:::1] [USER: guest] 2FA_CODE_SENT | {"email_sent_to":"sabriws70@gmail.com"}
+[2026-05-09 15:08:19] [SECURITY] [IP:::1] [USER: guest] SIGNUP_INVALID_CIN | {"CIN":"w.sabri3107@uca.ac.ma","ip":"::1"}
+[2026-05-09 15:08:19] [SECURITY] [IP:::1] [USER: guest] SIGNUP_VALIDATION_FAILED | {"email":"w.sabri3107@uca.ac.ma","errors":["CIN"],"ip":"::1"}
+[2026-05-09 15:08:45] [SECURITY] [IP:::1] [USER: guest] SIGNUP_INVALID_CIN | {"CIN":"w.sabri3107@uca.ac.ma","ip":"::1"}
+[2026-05-09 15:08:45] [SECURITY] [IP:::1] [USER: guest] SIGNUP_VALIDATION_FAILED | {"email":"w.sabri3107@uca.ac.ma","errors":["CIN"],"ip":"::1"}
+[2026-05-09 15:09:19] [SECURITY] [IP:::1] [USER: guest] SIGNUP_ATTEMPT | {"email_partial":"w.s***","ip":"::1"}
+[2026-05-09 15:09:19] [SECURITY] [IP:::1] [USER: guest] SIGNUP_DB_FAILED | {"email_partial":"w.s***","error":"SQL execution error","ip":"::1"}
+[2026-05-09 15:09:35] [SECURITY] [IP:::1] [USER: guest] LOGIN_FAILED_USER_NOT_FOUND | {"email":"w.sabri3107@uca.ac.ma","attempts":1}
+[2026-05-09 15:41:03] [SECURITY] [IP:::1] [USER: guest] LOGIN_FAILED_USER_NOT_FOUND | {"email":"w.sabri3107@uca.ac.ma","attempts":1}
+[2026-05-09 15:41:39] [SECURITY] [IP:::1] [USER: guest] SIGNUP_INVALID_CIN | {"CIN":"Y50283525","ip":"::1"}
+[2026-05-09 15:41:39] [SECURITY] [IP:::1] [USER: guest] SIGNUP_VALIDATION_FAILED | {"email":"w.sabri3107@uca.ac.ma","errors":["CIN"],"ip":"::1"}
+[2026-05-09 15:42:12] [SECURITY] [IP:::1] [USER: guest] SIGNUP_INVALID_CIN | {"CIN":"Y50283525","ip":"::1"}
+[2026-05-09 15:42:12] [SECURITY] [IP:::1] [USER: guest] SIGNUP_VALIDATION_FAILED | {"email":"w.sabri3107@uca.ac.ma","errors":["CIN"],"ip":"::1"}
+[2026-05-09 15:42:18] [SECURITY] [IP:::1] [USER: guest] LOGIN_FAILED_USER_NOT_FOUND | {"email":"w.sabri3107@uca.ac.ma","attempts":2}
+[2026-05-09 15:42:26] [SECURITY] [IP:::1] [USER: guest] LOGIN_ATTEMPT_SUCCESSFUL | {"email":"sabriws70@gmail.com","2fa_required":true}
+[2026-05-09 15:42:32] [SECURITY] [IP:::1] [USER: guest] 2FA_CODE_SENT | {"email_sent_to":"sabriws70@gmail.com"}
+[2026-05-09 15:47:37] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 15:48:13] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 15:48:20] [SECURITY] [IP:::1] [USER: 18] 2FA_SESSION_INVALID | {"session_id":"vpffe0uqsoq4pqt25giib2hno9","has_code":false,"has_user_temp":false}
+[2026-05-09 15:48:23] [SECURITY] [IP:::1] [USER: 18] LOGIN_ATTEMPT_SUCCESSFUL | {"email":"sabriws70@gmail.com","2fa_required":true}
+[2026-05-09 15:48:35] [SECURITY] [IP:::1] [USER: 18] 2FA_CODE_SENT | {"email_sent_to":"sabriws70@gmail.com"}
+[2026-05-09 15:49:12] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 16:36:57] [SECURITY] [IP:::1] [USER: 18] LOGIN_ATTEMPT_SUCCESSFUL | {"email":"sabriws70@gmail.com","2fa_required":true}
+[2026-05-09 16:37:02] [SECURITY] [IP:::1] [USER: 18] 2FA_CODE_SENT | {"email_sent_to":"sabriws70@gmail.com"}
+[2026-05-09 16:38:35] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 16:53:59] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 18:08:19] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 18:16:04] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 18:16:22] [SECURITY] [IP:::1] [USER: 18] TRANSFER_ATTEMPT_STARTED | {"user_id":18,"amount_input":"100","recipient_name":"Martin rkhise","rib_partial":"0987****"}
+[2026-05-09 18:16:22] [SECURITY] [IP:::1] [USER: 18] TRANSFER_INVALID_RIB_FORMAT | {"user_id":18,"rib_length":27}
+[2026-05-09 18:16:22] [SECURITY] [IP:::1] [USER: 18] TRANSFER_INSUFFICIENT_BALANCE | {"user_id":18,"current_balance":"0.00","attempted_amount":100}
+[2026-05-09 18:16:22] [SECURITY] [IP:::1] [USER: 18] TRANSFER_VALIDATION_FAILED | {"user_id":18,"errors":{"nom":false,"prenom":false,"rib":true,"montant":true},"amount_attempted":100,"recipient_name":"Martin rkhise"}
+[2026-05-09 18:22:39] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 18:25:23] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 18:25:26] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 18:27:33] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 18:27:47] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 18:30:16] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 18:31:41] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 18:32:39] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 18:35:01] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 18:38:25] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 18:38:26] [SECURITY] [IP:::1] [USER: 18] 2FA_SESSION_INVALID | {"session_id":"9171lokf3kb93k24i43oo912nc","has_code":false,"has_user_temp":false}
+[2026-05-09 18:39:25] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 18:39:28] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 18:40:10] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 18:50:03] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 18:50:35] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 18:50:39] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 18:52:34] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 18:52:39] [SECURITY] [IP:::1] [USER: 18] TRANSFER_ATTEMPT_STARTED | {"user_id":18,"amount_input":"100","recipient_name":"Martin rkhise","rib_partial":"0987****"}
+[2026-05-09 18:52:39] [SECURITY] [IP:::1] [USER: 18] TRANSFER_INVALID_RIB_FORMAT | {"user_id":18,"rib_length":27}
+[2026-05-09 18:52:39] [SECURITY] [IP:::1] [USER: 18] TRANSFER_INSUFFICIENT_BALANCE | {"user_id":18,"current_balance":"0.00","attempted_amount":100}
+[2026-05-09 18:52:39] [SECURITY] [IP:::1] [USER: 18] TRANSFER_VALIDATION_FAILED | {"user_id":18,"errors":{"nom":false,"prenom":false,"rib":true,"montant":true},"amount_attempted":100,"recipient_name":"Martin rkhise"}
+[2026-05-09 18:53:47] [SECURITY] [IP:::1] [USER: 18] TRANSFER_ATTEMPT_STARTED | {"user_id":18,"amount_input":"100","recipient_name":"Martin rkhise","rib_partial":"0987****"}
+[2026-05-09 18:53:47] [SECURITY] [IP:::1] [USER: 18] TRANSFER_INVALID_RIB_FORMAT | {"user_id":18,"rib_length":27}
+[2026-05-09 18:53:47] [SECURITY] [IP:::1] [USER: 18] TRANSFER_INSUFFICIENT_BALANCE | {"user_id":18,"current_balance":"0.00","attempted_amount":100}
+[2026-05-09 18:53:47] [SECURITY] [IP:::1] [USER: 18] TRANSFER_VALIDATION_FAILED | {"user_id":18,"errors":{"nom":false,"prenom":false,"rib":true,"montant":true},"amount_attempted":100,"recipient_name":"Martin rkhise"}
+[2026-05-09 19:08:06] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 19:13:35] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 19:13:37] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 19:13:53] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 19:17:07] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 19:29:24] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 19:35:19] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 19:51:18] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 19:51:27] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 19:52:59] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 19:53:13] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 19:53:17] [SECURITY] [IP:::1] [USER: 18] TRANSFER_ATTEMPT_STARTED | {"user_id":18,"amount_input":"100","recipient_name":"Martin rkhise","rib_partial":"0987****"}
+[2026-05-09 19:53:17] [SECURITY] [IP:::1] [USER: 18] TRANSFER_INVALID_RIB_FORMAT | {"user_id":18,"rib_length":27}
+[2026-05-09 19:53:17] [SECURITY] [IP:::1] [USER: 18] TRANSFER_INSUFFICIENT_BALANCE | {"user_id":18,"current_balance":"0.00","attempted_amount":100}
+[2026-05-09 19:53:17] [SECURITY] [IP:::1] [USER: 18] TRANSFER_VALIDATION_FAILED | {"user_id":18,"errors":{"nom":false,"prenom":false,"rib":true,"montant":true},"amount_attempted":100,"recipient_name":"Martin rkhise"}
+[2026-05-09 19:54:11] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 19:54:17] [SECURITY] [IP:::1] [USER: 18] TRANSFER_ATTEMPT_STARTED | {"user_id":18,"amount_input":"100","recipient_name":"Martin rkhise","rib_partial":"0987****"}
+[2026-05-09 19:54:17] [SECURITY] [IP:::1] [USER: 18] TRANSFER_INVALID_RIB_FORMAT | {"user_id":18,"rib_length":27}
+[2026-05-09 19:54:17] [SECURITY] [IP:::1] [USER: 18] TRANSFER_INSUFFICIENT_BALANCE | {"user_id":18,"current_balance":"0.00","attempted_amount":100}
+[2026-05-09 19:54:17] [SECURITY] [IP:::1] [USER: 18] TRANSFER_VALIDATION_FAILED | {"user_id":18,"errors":{"nom":false,"prenom":false,"rib":true,"montant":true},"amount_attempted":100,"recipient_name":"Martin rkhise"}
+[2026-05-09 19:58:24] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 19:58:28] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 19:58:29] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 20:06:26] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 20:07:54] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 20:08:04] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 20:15:26] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 20:15:31] [SECURITY] [IP:::1] [USER: 18] TRANSFER_ATTEMPT_STARTED | {"user_id":18,"amount_input":"100","recipient_name":"Martin rkhise","rib_partial":"0987****"}
+[2026-05-09 20:15:31] [SECURITY] [IP:::1] [USER: 18] TRANSFER_INVALID_RIB_FORMAT | {"user_id":18,"rib_length":27}
+[2026-05-09 20:15:31] [SECURITY] [IP:::1] [USER: 18] TRANSFER_INSUFFICIENT_BALANCE | {"user_id":18,"current_balance":"0.00","attempted_amount":100}
+[2026-05-09 20:15:31] [SECURITY] [IP:::1] [USER: 18] TRANSFER_VALIDATION_FAILED | {"user_id":18,"errors":{"nom":false,"prenom":false,"rib":true,"montant":true},"amount_attempted":100,"recipient_name":"Martin rkhise"}
+[2026-05-09 20:51:24] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 20:51:26] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 20:51:43] [SECURITY] [IP:::1] [USER: 18] TRANSFER_ATTEMPT_STARTED | {"user_id":18,"amount_input":"100","recipient_name":"Martin rkhise","rib_partial":"0987****"}
+[2026-05-09 20:51:43] [SECURITY] [IP:::1] [USER: 18] TRANSFER_INVALID_RIB_FORMAT | {"user_id":18,"rib_length":27}
+[2026-05-09 20:51:43] [SECURITY] [IP:::1] [USER: 18] TRANSFER_INSUFFICIENT_BALANCE | {"user_id":18,"current_balance":"0.00","attempted_amount":100}
+[2026-05-09 20:51:43] [SECURITY] [IP:::1] [USER: 18] TRANSFER_VALIDATION_FAILED | {"user_id":18,"errors":{"nom":false,"prenom":false,"rib":true,"montant":true},"amount_attempted":100,"recipient_name":"Martin rkhise"}
+[2026-05-09 20:52:18] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 20:52:26] [SECURITY] [IP:::1] [USER: 18] TRANSFER_ATTEMPT_STARTED | {"user_id":18,"amount_input":"100","recipient_name":"Martin rkhise","rib_partial":"0987****"}
+[2026-05-09 20:52:26] [SECURITY] [IP:::1] [USER: 18] TRANSFER_INVALID_RIB_FORMAT | {"user_id":18,"rib_length":27}
+[2026-05-09 20:52:26] [SECURITY] [IP:::1] [USER: 18] TRANSFER_INSUFFICIENT_BALANCE | {"user_id":18,"current_balance":"0.00","attempted_amount":100}
+[2026-05-09 20:52:26] [SECURITY] [IP:::1] [USER: 18] TRANSFER_VALIDATION_FAILED | {"user_id":18,"errors":{"nom":false,"prenom":false,"rib":true,"montant":true},"amount_attempted":100,"recipient_name":"Martin rkhise"}
+[2026-05-09 20:52:30] [SECURITY] [IP:::1] [USER: 18] TRANSFER_ATTEMPT_STARTED | {"user_id":18,"amount_input":"100","recipient_name":"Martin rkhise","rib_partial":"0987****"}
+[2026-05-09 20:52:30] [SECURITY] [IP:::1] [USER: 18] TRANSFER_INVALID_RIB_FORMAT | {"user_id":18,"rib_length":27}
+[2026-05-09 20:52:30] [SECURITY] [IP:::1] [USER: 18] TRANSFER_INSUFFICIENT_BALANCE | {"user_id":18,"current_balance":"0.00","attempted_amount":100}
+[2026-05-09 20:52:30] [SECURITY] [IP:::1] [USER: 18] TRANSFER_VALIDATION_FAILED | {"user_id":18,"errors":{"nom":false,"prenom":false,"rib":true,"montant":true},"amount_attempted":100,"recipient_name":"Martin rkhise"}
+[2026-05-09 20:53:06] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 20:53:11] [SECURITY] [IP:::1] [USER: 18] TRANSFER_ATTEMPT_STARTED | {"user_id":18,"amount_input":"100","recipient_name":"Martin rkhise","rib_partial":"0987****"}
+[2026-05-09 20:53:11] [SECURITY] [IP:::1] [USER: 18] TRANSFER_INVALID_RIB_FORMAT | {"user_id":18,"rib_length":27}
+[2026-05-09 20:53:11] [SECURITY] [IP:::1] [USER: 18] TRANSFER_INSUFFICIENT_BALANCE | {"user_id":18,"current_balance":"0.00","attempted_amount":100}
+[2026-05-09 20:53:11] [SECURITY] [IP:::1] [USER: 18] TRANSFER_VALIDATION_FAILED | {"user_id":18,"errors":{"nom":false,"prenom":false,"rib":true,"montant":true},"amount_attempted":100,"recipient_name":"Martin rkhise"}
+[2026-05-09 20:53:16] [SECURITY] [IP:::1] [USER: 18] TRANSFER_ATTEMPT_STARTED | {"user_id":18,"amount_input":"100","recipient_name":"Martin rkhise","rib_partial":"0987****"}
+[2026-05-09 20:53:16] [SECURITY] [IP:::1] [USER: 18] TRANSFER_INVALID_RIB_FORMAT | {"user_id":18,"rib_length":27}
+[2026-05-09 20:53:16] [SECURITY] [IP:::1] [USER: 18] TRANSFER_INSUFFICIENT_BALANCE | {"user_id":18,"current_balance":"0.00","attempted_amount":100}
+[2026-05-09 20:53:16] [SECURITY] [IP:::1] [USER: 18] TRANSFER_VALIDATION_FAILED | {"user_id":18,"errors":{"nom":false,"prenom":false,"rib":true,"montant":true},"amount_attempted":100,"recipient_name":"Martin rkhise"}
+[2026-05-09 21:04:14] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 21:04:16] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 21:04:27] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 21:04:29] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 21:04:30] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 21:04:35] [SECURITY] [IP:::1] [USER: 18] TRANSFER_ATTEMPT_STARTED | {"user_id":18,"amount_input":"100","recipient_name":"Martin rkhise","rib_partial":"0987****"}
+[2026-05-09 21:04:35] [SECURITY] [IP:::1] [USER: 18] TRANSFER_INVALID_RIB_FORMAT | {"user_id":18,"rib_length":27}
+[2026-05-09 21:04:35] [SECURITY] [IP:::1] [USER: 18] TRANSFER_INSUFFICIENT_BALANCE | {"user_id":18,"current_balance":"0.00","attempted_amount":100}
+[2026-05-09 21:04:35] [SECURITY] [IP:::1] [USER: 18] TRANSFER_VALIDATION_FAILED | {"user_id":18,"errors":{"nom":false,"prenom":false,"rib":true,"montant":true},"amount_attempted":100,"recipient_name":"Martin rkhise"}
+[2026-05-09 21:05:25] [SECURITY] [IP:::1] [USER: 18] TRANSFER_ATTEMPT_STARTED | {"user_id":18,"amount_input":"100","recipient_name":"Martin rkhise","rib_partial":"0987****"}
+[2026-05-09 21:05:25] [SECURITY] [IP:::1] [USER: 18] TRANSFER_INVALID_RIB_FORMAT | {"user_id":18,"rib_length":27}
+[2026-05-09 21:05:25] [SECURITY] [IP:::1] [USER: 18] TRANSFER_INSUFFICIENT_BALANCE | {"user_id":18,"current_balance":"0.00","attempted_amount":100}
+[2026-05-09 21:05:25] [SECURITY] [IP:::1] [USER: 18] TRANSFER_VALIDATION_FAILED | {"user_id":18,"errors":{"nom":false,"prenom":false,"rib":true,"montant":true},"amount_attempted":100,"recipient_name":"Martin rkhise"}
+[2026-05-09 21:06:17] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 21:06:30] [SECURITY] [IP:::1] [USER: 18] TRANSFER_ATTEMPT_STARTED | {"user_id":18,"amount_input":"100","recipient_name":"Martin rkhise","rib_partial":"0987****"}
+[2026-05-09 21:06:30] [SECURITY] [IP:::1] [USER: 18] TRANSFER_INVALID_RIB_FORMAT | {"user_id":18,"rib_length":27}
+[2026-05-09 21:06:30] [SECURITY] [IP:::1] [USER: 18] TRANSFER_INSUFFICIENT_BALANCE | {"user_id":18,"current_balance":"0.00","attempted_amount":100}
+[2026-05-09 21:06:30] [SECURITY] [IP:::1] [USER: 18] TRANSFER_VALIDATION_FAILED | {"user_id":18,"errors":{"nom":false,"prenom":false,"rib":true,"montant":true},"amount_attempted":100,"recipient_name":"Martin rkhise"}
+[2026-05-09 21:06:45] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 21:07:00] [SECURITY] [IP:::1] [USER: 18] TRANSFER_ATTEMPT_STARTED | {"user_id":18,"amount_input":"100","recipient_name":"Martin rkhise","rib_partial":"0987****"}
+[2026-05-09 21:07:00] [SECURITY] [IP:::1] [USER: 18] TRANSFER_INVALID_RIB_FORMAT | {"user_id":18,"rib_length":27}
+[2026-05-09 21:07:00] [SECURITY] [IP:::1] [USER: 18] TRANSFER_INSUFFICIENT_BALANCE | {"user_id":18,"current_balance":"0.00","attempted_amount":100}
+[2026-05-09 21:07:00] [SECURITY] [IP:::1] [USER: 18] TRANSFER_VALIDATION_FAILED | {"user_id":18,"errors":{"nom":false,"prenom":false,"rib":true,"montant":true},"amount_attempted":100,"recipient_name":"Martin rkhise"}
+[2026-05-09 21:07:23] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 21:07:27] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 21:07:51] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 21:07:59] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 21:08:07] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 21:08:15] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-09 21:10:42] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-10 01:07:21] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-10 01:07:23] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-10 01:07:29] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-10 01:25:10] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-10 01:25:17] [SECURITY] [IP:::1] [USER: 18] TRANSFER_ATTEMPT_STARTED | {"user_id":18,"amount_input":"100","recipient_name":"Martin rkhise","rib_partial":"0987****"}
+[2026-05-10 01:25:17] [SECURITY] [IP:::1] [USER: 18] TRANSFER_INVALID_RIB_FORMAT | {"user_id":18,"rib_length":27}
+[2026-05-10 01:25:17] [SECURITY] [IP:::1] [USER: 18] TRANSFER_INSUFFICIENT_BALANCE | {"user_id":18,"current_balance":"0.00","attempted_amount":100}
+[2026-05-10 01:25:17] [SECURITY] [IP:::1] [USER: 18] TRANSFER_VALIDATION_FAILED | {"user_id":18,"errors":{"nom":false,"prenom":false,"rib":true,"montant":true},"amount_attempted":100,"recipient_name":"Martin rkhise"}
+[2026-05-10 01:25:48] [SECURITY] [IP:::1] [USER: guest] LOGIN_ATTEMPT_SUCCESSFUL | {"email":"sabriws70@gmail.com","2fa_required":true}
+[2026-05-10 01:25:53] [SECURITY] [IP:::1] [USER: guest] 2FA_CODE_SENT | {"email_sent_to":"sabriws70@gmail.com"}
+[2026-05-10 01:26:33] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-10 01:58:30] [SECURITY] [IP:::1] [USER: guest] LOGIN_ATTEMPT_SUCCESSFUL | {"email":"sabriws70@gmail.com","2fa_required":true}
+[2026-05-10 01:58:35] [SECURITY] [IP:::1] [USER: guest] 2FA_CODE_SENT | {"email_sent_to":"sabriws70@gmail.com"}
+[2026-05-10 02:50:05] [SECURITY] [IP:::1] [USER: guest] LOGIN_ATTEMPT_SUCCESSFUL | {"email":"sabriws70@gmail.com","2fa_required":true}
+[2026-05-10 02:50:09] [SECURITY] [IP:::1] [USER: guest] 2FA_CODE_SENT | {"email_sent_to":"sabriws70@gmail.com"}
+[2026-05-10 02:55:45] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-10 03:04:14] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-10 03:10:24] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-10 03:20:23] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-10 03:23:47] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-10 03:23:55] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-10 03:24:18] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-10 03:36:24] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-10 03:43:58] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-10 04:13:24] [SECURITY] [IP:::1] [USER: 18] LOGIN_FAILED_USER_NOT_FOUND | {"email":"test@test.com","attempts":1}
+[2026-05-10 04:18:14] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-10 04:18:46] [SECURITY] [IP:::1] [USER: 18] RATE_LIMIT_WINDOW_RESET | {"attempts_reset_from":1,"time_since_first_attempt":322}
+[2026-05-10 04:18:46] [SECURITY] [IP:::1] [USER: 18] LOGIN_FAILED_USER_NOT_FOUND | {"email":"test@test.com","attempts":1}
+[2026-05-10 04:18:54] [SECURITY] [IP:::1] [USER: 18] LOGIN_FAILED_USER_NOT_FOUND | {"email":"test@test.com","attempts":2}
+[2026-05-10 04:19:01] [SECURITY] [IP:::1] [USER: 18] LOGIN_FAILED_USER_NOT_FOUND | {"email":"test@test.com","attempts":3}
+[2026-05-10 04:19:06] [SECURITY] [IP:::1] [USER: 18] LOGIN_FAILED_USER_NOT_FOUND | {"email":"test@test.com","attempts":4}
+[2026-05-10 04:19:11] [SECURITY] [IP:::1] [USER: 18] LOGIN_FAILED_USER_NOT_FOUND | {"email":"test@test.com","attempts":5}
+[2026-05-10 05:35:10] [SECURITY] [IP:::1] [USER: 3] DASHBOARD_ACCESS | {"user_id":3,"ip":"::1"}
+[2026-05-10 05:35:15] [SECURITY] [IP:::1] [USER: 3] DASHBOARD_ACCESS | {"user_id":3,"ip":"::1"}
+[2026-05-10 05:44:46] [SECURITY] [IP:::1] [USER: 3] DASHBOARD_ACCESS | {"user_id":3,"ip":"::1"}
+[2026-05-10 05:48:14] [SECURITY] [IP:::1] [USER: 3] DASHBOARD_ACCESS | {"user_id":3,"ip":"::1"}
+[2026-05-10 06:11:02] [SECURITY] [IP:::1] [USER: 3] DASHBOARD_ACCESS | {"user_id":3,"ip":"::1"}
+[2026-05-10 06:11:04] [SECURITY] [IP:::1] [USER: 3] DASHBOARD_ACCESS | {"user_id":3,"ip":"::1"}
+[2026-05-10 06:11:06] [SECURITY] [IP:::1] [USER: 3] DASHBOARD_ACCESS | {"user_id":3,"ip":"::1"}
+[2026-05-10 06:15:11] [SECURITY] [IP:::1] [USER: 3] DASHBOARD_ACCESS | {"user_id":3,"ip":"::1"}
+[2026-05-10 13:01:45] [SECURITY] [IP:::1] [USER: 3] DASHBOARD_ACCESS | {"user_id":3,"ip":"::1"}
+[2026-05-10 13:03:50] [SECURITY] [IP:::1] [USER: 3] TRANSFER_ATTEMPT_STARTED | {"user_id":3,"amount_input":"100","recipient_name":"Martin rkhise","rib_partial":"0987****"}
+[2026-05-10 13:03:50] [SECURITY] [IP:::1] [USER: 3] TRANSFER_INVALID_RIB_FORMAT | {"user_id":3,"rib_length":27}
+[2026-05-10 13:03:50] [SECURITY] [IP:::1] [USER: 3] TRANSFER_VALIDATION_FAILED | {"user_id":3,"errors":{"nom":false,"prenom":false,"rib":true,"montant":false},"amount_attempted":100,"recipient_name":"Martin rkhise"}
+[2026-05-10 13:07:12] [SECURITY] [IP:::1] [USER: 3] DASHBOARD_ACCESS | {"user_id":3,"ip":"::1"}
+[2026-05-10 13:11:14] [SECURITY] [IP:::1] [USER: 3] TRANSFER_ATTEMPT_STARTED | {"user_id":3,"amount_input":"100","recipient_name":"Martin rkhise","rib_partial":"0987****"}
+[2026-05-10 13:11:14] [SECURITY] [IP:::1] [USER: 3] TRANSFER_INVALID_RIB_FORMAT | {"user_id":3,"rib_length":27}
+[2026-05-10 13:11:14] [SECURITY] [IP:::1] [USER: 3] TRANSFER_VALIDATION_FAILED | {"user_id":3,"errors":{"nom":false,"prenom":false,"rib":true,"montant":false}}
+[2026-05-10 13:11:24] [SECURITY] [IP:::1] [USER: 3] TRANSFER_ATTEMPT_STARTED | {"user_id":3,"amount_input":"20000","recipient_name":"Martin rkhise","rib_partial":"0987****"}
+[2026-05-10 13:11:24] [SECURITY] [IP:::1] [USER: 3] TRANSFER_INVALID_RIB_FORMAT | {"user_id":3,"rib_length":27}
+[2026-05-10 13:11:24] [SECURITY] [IP:::1] [USER: 3] TRANSFER_INSUFFICIENT_BALANCE | {"user_id":3,"current_balance":"600.00","attempted_amount":20000}
+[2026-05-10 13:11:24] [SECURITY] [IP:::1] [USER: 3] TRANSFER_VALIDATION_FAILED | {"user_id":3,"errors":{"nom":false,"prenom":false,"rib":true,"montant":true}}
+[2026-05-10 13:11:54] [SECURITY] [IP:::1] [USER: 3] TRANSFER_ATTEMPT_STARTED | {"user_id":3,"amount_input":"100","recipient_name":"rkhise walid","rib_partial":"0987****"}
+[2026-05-10 13:11:54] [SECURITY] [IP:::1] [USER: 3] TRANSFER_INVALID_RIB_FORMAT | {"user_id":3,"rib_length":27}
+[2026-05-10 13:11:54] [SECURITY] [IP:::1] [USER: 3] TRANSFER_VALIDATION_FAILED | {"user_id":3,"errors":{"nom":false,"prenom":false,"rib":true,"montant":false}}
+[2026-05-10 13:12:00] [SECURITY] [IP:::1] [USER: 3] DASHBOARD_ACCESS | {"user_id":3,"ip":"::1"}
+[2026-05-10 13:12:24] [SECURITY] [IP:::1] [USER: 3] TRANSFER_ATTEMPT_STARTED | {"user_id":3,"amount_input":"100","recipient_name":"Abrar walid","rib_partial":"5689****"}
+[2026-05-10 13:12:24] [SECURITY] [IP:::1] [USER: 3] TRANSFER_INVALID_RIB_FORMAT | {"user_id":3,"rib_length":24}
+[2026-05-10 13:12:24] [SECURITY] [IP:::1] [USER: 3] TRANSFER_VALIDATION_FAILED | {"user_id":3,"errors":{"nom":false,"prenom":false,"rib":true,"montant":false}}
+[2026-05-10 13:15:26] [SECURITY] [IP:::1] [USER: guest] LOGIN_FAILED_USER_NOT_FOUND | {"email":"w.sabri3107@uca.ac.ma","attempts":1}
+[2026-05-10 13:15:37] [SECURITY] [IP:::1] [USER: guest] LOGIN_ATTEMPT_SUCCESSFUL | {"email":"sabriws70@gmail.com","2fa_required":true}
+[2026-05-10 13:15:41] [SECURITY] [IP:::1] [USER: guest] 2FA_CODE_SENT | {"email_sent_to":"sabriws70@gmail.com"}
+[2026-05-10 13:16:50] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-10 13:17:29] [SECURITY] [IP:::1] [USER: 18] TRANSFER_ATTEMPT_STARTED | {"user_id":18,"amount_input":"100","recipient_name":"Abrar walid","rib_partial":"5689****"}
+[2026-05-10 13:17:29] [SECURITY] [IP:::1] [USER: 18] TRANSFER_INVALID_RIB_FORMAT | {"user_id":18,"rib_length":24}
+[2026-05-10 13:17:29] [SECURITY] [IP:::1] [USER: 18] TRANSFER_INSUFFICIENT_BALANCE | {"user_id":18,"current_balance":"0.00","attempted_amount":100}
+[2026-05-10 13:17:29] [SECURITY] [IP:::1] [USER: 18] TRANSFER_VALIDATION_FAILED | {"user_id":18,"errors":{"nom":false,"prenom":false,"rib":true,"montant":true}}
+[2026-05-10 13:17:34] [SECURITY] [IP:::1] [USER: 18] TRANSFER_ATTEMPT_STARTED | {"user_id":18,"amount_input":"100","recipient_name":"Abrar walid","rib_partial":"5689****"}
+[2026-05-10 13:17:34] [SECURITY] [IP:::1] [USER: 18] TRANSFER_INVALID_RIB_FORMAT | {"user_id":18,"rib_length":24}
+[2026-05-10 13:17:34] [SECURITY] [IP:::1] [USER: 18] TRANSFER_INSUFFICIENT_BALANCE | {"user_id":18,"current_balance":"0.00","attempted_amount":100}
+[2026-05-10 13:17:34] [SECURITY] [IP:::1] [USER: 18] TRANSFER_VALIDATION_FAILED | {"user_id":18,"errors":{"nom":false,"prenom":false,"rib":true,"montant":true}}
+[2026-05-10 13:20:06] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-10 13:20:08] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-10 13:20:09] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-10 13:20:11] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-10 13:20:56] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-10 13:20:57] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-10 13:20:57] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-10 13:20:58] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-10 13:21:27] [SECURITY] [IP:::1] [USER: 18] TRANSFER_ATTEMPT_STARTED | {"user_id":18,"amount_input":"100","recipient_name":"walid abrar","rib_partial":"5689****"}
+[2026-05-10 13:21:27] [SECURITY] [IP:::1] [USER: 18] TRANSFER_INVALID_RIB_FORMAT | {"user_id":18,"rib_length":24}
+[2026-05-10 13:21:27] [SECURITY] [IP:::1] [USER: 18] TRANSFER_INSUFFICIENT_BALANCE | {"user_id":18,"current_balance":"0.00","attempted_amount":100}
+[2026-05-10 13:21:27] [SECURITY] [IP:::1] [USER: 18] TRANSFER_VALIDATION_FAILED | {"user_id":18,"errors":{"nom":false,"prenom":false,"rib":true,"montant":true}}
+[2026-05-10 13:39:54] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-10 13:40:02] [SECURITY] [IP:::1] [USER: 18] TRANSFER_ATTEMPT_STARTED | {"user_id":18,"amount_input":"100","recipient_name":"walid abrar","rib_partial":"5689****"}
+[2026-05-10 13:40:02] [SECURITY] [IP:::1] [USER: 18] TRANSFER_INVALID_RIB_FORMAT | {"user_id":18,"rib_length":24}
+[2026-05-10 13:40:02] [SECURITY] [IP:::1] [USER: 18] TRANSFER_INSUFFICIENT_BALANCE | {"user_id":18,"current_balance":"0.00","attempted_amount":100}
+[2026-05-10 13:40:02] [SECURITY] [IP:::1] [USER: 18] TRANSFER_VALIDATION_FAILED | {"user_id":18,"errors":{"nom":false,"prenom":false,"rib":true,"montant":true,"fraud_score":0}}
+[2026-05-10 13:47:07] [SECURITY] [IP:::1] [USER: 18] TRANSFER_ATTEMPT_STARTED | {"user_id":18,"amount_input":"15000","recipient_name":"DUPONT Jean","rib_partial":"1234****"}
+[2026-05-10 13:47:07] [SECURITY] [IP:::1] [USER: 18] TRANSFER_INVALID_RECIPIENT | {"user_id":18,"rib_partial":"1234****","recipient_name":"DUPONT Jean"}
+[2026-05-10 13:47:07] [SECURITY] [IP:::1] [USER: 18] TRANSFER_INSUFFICIENT_BALANCE | {"user_id":18,"current_balance":"0.00","attempted_amount":15000}
+[2026-05-10 13:47:07] [SECURITY] [IP:::1] [USER: 18] TRANSFER_VALIDATION_FAILED | {"user_id":18,"errors":{"nom":false,"prenom":false,"rib":true,"montant":true,"fraud_score":110}}
+[2026-05-10 13:47:23] [SECURITY] [IP:::1] [USER: 18] TRANSFER_ATTEMPT_STARTED | {"user_id":18,"amount_input":"50000","recipient_name":"NIGHT User","rib_partial":"7777****"}
+[2026-05-10 13:47:23] [SECURITY] [IP:::1] [USER: 18] TRANSFER_INVALID_RECIPIENT | {"user_id":18,"rib_partial":"7777****","recipient_name":"NIGHT User"}
+[2026-05-10 13:47:23] [SECURITY] [IP:::1] [USER: 18] TRANSFER_INSUFFICIENT_BALANCE | {"user_id":18,"current_balance":"0.00","attempted_amount":50000}
+[2026-05-10 13:47:23] [SECURITY] [IP:::1] [USER: 18] TRANSFER_VALIDATION_FAILED | {"user_id":18,"errors":{"nom":false,"prenom":false,"rib":true,"montant":true,"fraud_score":140}}
+[2026-05-10 13:48:35] [SECURITY] [IP:::1] [USER: 18] TRANSFER_ATTEMPT_STARTED | {"user_id":18,"amount_input":"15000","recipient_name":"DUPONT Jean","rib_partial":"1234****"}
+[2026-05-10 13:48:35] [SECURITY] [IP:::1] [USER: 18] TRANSFER_INVALID_RECIPIENT | {"user_id":18,"rib_partial":"1234****","recipient_name":"DUPONT Jean"}
+[2026-05-10 13:48:35] [SECURITY] [IP:::1] [USER: 18] TRANSFER_INSUFFICIENT_BALANCE | {"user_id":18,"current_balance":"0.00","attempted_amount":15000}
+[2026-05-10 13:48:35] [SECURITY] [IP:::1] [USER: 18] TRANSFER_VALIDATION_FAILED | {"user_id":18,"errors":{"nom":false,"prenom":false,"rib":true,"montant":true,"fraud_score":110}}
+[2026-05-10 13:54:18] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-10 13:55:08] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-10 13:56:30] [SECURITY] [IP:::1] [USER: 18] DASHBOARD_ACCESS | {"user_id":18,"ip":"::1"}
+[2026-05-10 14:00:24] [SECURITY] [IP:::1] [USER: 18] TRANSFER_ATTEMPT_STARTED | {"user_id":18,"amount_input":"15000","recipient_name":"DUPONT Jean","rib_partial":"1234****"}
+[2026-05-10 14:00:24] [SECURITY] [IP:::1] [USER: 18] TRANSFER_INVALID_RECIPIENT | {"user_id":18,"rib_partial":"1234****","recipient_name":"DUPONT Jean"}
+[2026-05-10 14:00:24] [SECURITY] [IP:::1] [USER: 18] TRANSFER_VALIDATION_FAILED | {"user_id":18,"errors":{"nom":false,"prenom":false,"rib":true,"montant":true,"fraud_score":110}}
+[2026-05-10 14:02:01] [SECURITY] [IP:::1] [USER: 18] TRANSFER_ATTEMPT_STARTED | {"user_id":18,"amount_input":" 45000","recipient_name":"Rkhiss Abrar","rib_partial":"1333****"}
+[2026-05-10 14:02:01] [SECURITY] [IP:::1] [USER: 18] TRANSFER_VALIDATION_FAILED | {"user_id":18,"errors":{"nom":false,"prenom":false,"rib":false,"montant":true,"fraud_score":140}}
+[2026-05-10 14:02:40] [SECURITY] [IP:::1] [USER: 18] TRANSFER_ATTEMPT_STARTED | {"user_id":18,"amount_input":" 45000","recipient_name":"Rkhiss Abrar","rib_partial":"1333****"}
+[2026-05-10 14:02:40] [SECURITY] [IP:::1] [USER: 18] TRANSFER_VALIDATION_FAILED | {"user_id":18,"errors":{"nom":false,"prenom":false,"rib":false,"montant":true,"fraud_score":170}}
+[2026-05-10 14:02:45] [SECURITY] [IP:::1] [USER: 18] TRANSFER_ATTEMPT_STARTED | {"user_id":18,"amount_input":" 45000","recipient_name":"Rkhiss Abrar","rib_partial":"1333****"}
+[2026-05-10 14:02:45] [SECURITY] [IP:::1] [USER: 18] TRANSFER_VALIDATION_FAILED | {"user_id":18,"errors":{"nom":false,"prenom":false,"rib":false,"montant":true,"fraud_score":170}}
+[2026-05-10 14:04:15] [SECURITY] [IP:::1] [USER: 18] TRANSFER_ATTEMPT_STARTED | {"user_id":18,"amount_input":" 45000","recipient_name":"Rkhiss Abrar","rib_partial":"1333****"}
+[2026-05-10 14:04:15] [SECURITY] [IP:::1] [USER: 18] TRANSFER_VALIDATION_FAILED | {"user_id":18,"errors":{"nom":false,"prenom":false,"rib":false,"montant":true,"fraud_score":140}}
+[2026-05-10 14:04:18] [SECURITY] [IP:::1] [USER: 18] TRANSFER_ATTEMPT_STARTED | {"user_id":18,"amount_input":" 45000","recipient_name":"Rkhiss Abrar","rib_partial":"1333****"}
+[2026-05-10 14:04:18] [SECURITY] [IP:::1] [USER: 18] TRANSFER_VALIDATION_FAILED | {"user_id":18,"errors":{"nom":false,"prenom":false,"rib":false,"montant":true,"fraud_score":170}}

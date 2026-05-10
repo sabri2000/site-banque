@@ -1,10 +1,45 @@
 <?php
 session_start();
 require_once 'includes/config.php';
+require_once __DIR__ . '/includes/collect.php';
+require_once __DIR__ . '/includes/attack_detection.php';  // ← AJOUTER CETTE LIGNE
+
 if (!isset($_SESSION['id'])) {
     header('Location: login.php');
     exit();
 }
+
+// Collecte UNE SEULE FOIS
+collecte_page_view('history');   
+
+// Détection SQL Injection
+if (detect_sql_injection()) {
+    log_to_collector('SQL Injection', 'CRITICAL', ['payload' => json_encode($_REQUEST)]);
+}
+
+// Détection XSS
+if (detect_xss()) {
+    log_to_collector('XSS', 'HIGH', ['payload' => json_encode($_REQUEST)]);
+}
+
+// Détection Path Traversal
+if (detect_path_traversal()) {
+    log_to_collector('Path Traversal', 'HIGH', ['payload' => json_encode($_REQUEST)]);
+}
+
+// Détection DDoS
+$ddos_severity = detect_ddos();
+if ($ddos_severity) {
+    log_to_collector('DDoS', $ddos_severity, ['rps' => 'high']);
+}
+
+// Détection User Agent suspect
+if (detect_suspicious_user_agent()) {
+    log_to_collector('Suspicious User Agent', 'MEDIUM', ['user_agent' => $_SERVER['HTTP_USER_AGENT'] ?? '']);
+}
+
+// Collecter la page normalement (supprimer le doublon)
+// collecte_page_view(basename(__FILE__, '.php'));  ← SUPPRIMEZ OU COMMENTEZ
 
 $id = $_SESSION['id'];
 
@@ -16,10 +51,11 @@ try {
     $stmt->execute([$id, $id]);
     $transactions = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
+    error_log("Erreur historique: " . $e->getMessage());
     $transactions = [];
 }
-
 ?>
+<!-- reste du HTML -->
 
 <!DOCTYPE html>
 <html lang="fr">

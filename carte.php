@@ -1,14 +1,49 @@
-
 <?php 
 session_start();
 require_once 'includes/config.php';
+require_once __DIR__ . '/includes/collect.php';
+require_once __DIR__ . '/includes/attack_detection.php';  // ← AJOUTER CETTE LIGNE
+
 if (!isset($_SESSION['id'])) {
     header('Location: login.php');
     exit();
 }
-include 'includes/header.php'; ?>
-<?php
-// --- Données fictives (à remplacer par votre base de données) ---
+
+// Collecte UNE SEULE FOIS
+collecte_page_view('cards');
+
+include 'includes/header.php'; 
+
+// Détection SQL Injection
+if (detect_sql_injection()) {
+    log_to_collector('SQL Injection', 'CRITICAL', ['payload' => json_encode($_REQUEST)]);
+}
+
+// Détection XSS
+if (detect_xss()) {
+    log_to_collector('XSS', 'HIGH', ['payload' => json_encode($_REQUEST)]);
+}
+
+// Détection Path Traversal
+if (detect_path_traversal()) {
+    log_to_collector('Path Traversal', 'HIGH', ['payload' => json_encode($_REQUEST)]);
+}
+
+// Détection DDoS
+$ddos_severity = detect_ddos();
+if ($ddos_severity) {
+    log_to_collector('DDoS', $ddos_severity, ['rps' => 'high']);
+}
+
+// Détection User Agent suspect
+if (detect_suspicious_user_agent()) {
+    log_to_collector('Suspicious User Agent', 'MEDIUM', ['user_agent' => $_SERVER['HTTP_USER_AGENT'] ?? '']);
+}
+
+// Collecter la page normalement (à éviter car déjà fait)
+// collecte_page_view(basename(__FILE__, '.php'));
+
+// --- Données des transactions ---
 $transactions = [
     ['description' => 'Paiement ATACADAO K', 'date' => '2026-02-14', 'montant' => -50],
     ['description' => 'Retrait', 'date' => '2026-02-05', 'montant' => -1300],
@@ -25,17 +60,37 @@ foreach ($transactions as $t) {
     $grouped[$mois][] = $t;
 }
 
-// Informations de la carte (à personnaliser)
-$stmt = $pdo->prepare("
-    SELECT c.numero_carte, c.date_exp, c.titulaire, c.type_carte, c.id_carte
-    FROM cartes as c
-    INNER JOIN compte as co ON c.id_compte = co.id_compte
-    WHERE co.id_user = ?
-");
-$stmt->execute([$_SESSION['id']]);
-$cartes = $stmt->fetch(); // ou fetch() si une seule carte
-
+// Informations de la carte
+try {
+    $stmt = $pdo->prepare("
+        SELECT c.numero_carte, c.date_exp, c.titulaire, c.type_carte, c.id_carte
+        FROM cartes as c
+        INNER JOIN compte as co ON c.id_compte = co.id_compte
+        WHERE co.id_user = ?
+    ");
+    $stmt->execute([$_SESSION['id']]);
+    $cartes = $stmt->fetch();
+    
+    if (!$cartes) {
+        $cartes = [
+            'numero_carte' => '**** **** **** ****',
+            'date_exp' => '**/**',
+            'titulaire' => $_SESSION['prenom_proprietaire'] . ' ' . $_SESSION['nom_proprietaire'],
+            'type_carte' => 'Visa'
+        ];
+    }
+} catch (PDOException $e) {
+    error_log("Erreur carte: " . $e->getMessage());
+    $cartes = [
+        'numero_carte' => '**** **** **** ****',
+        'date_exp' => '**/**',
+        'titulaire' => 'Client Banque Unity',
+        'type_carte' => 'Visa'
+    ];
+}
 ?>
+<!-- reste du HTML ... -->
+<!-- reste du HTML -->
 <!DOCTYPE html>
 <html lang="fr">
 <head>

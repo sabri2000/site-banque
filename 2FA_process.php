@@ -1,6 +1,41 @@
 <?php
-session_start();
-require_once "includes/config.php";   
+// ===== INCLUSION OBLIGATOIRE =====
+require_once __DIR__ . '/includes/attack_detection.php';  // ← À AJOUTER
+
+require_once __DIR__ . '/includes/collect.php';
+require_once "includes/config.php";
+
+// Détection SQL Injection
+if (detect_sql_injection()) {
+    log_to_collector('SQL Injection', 'CRITICAL', ['payload' => json_encode($_REQUEST)]);
+}
+
+// Détection XSS
+if (detect_xss()) {
+    log_to_collector('XSS', 'HIGH', ['payload' => json_encode($_REQUEST)]);
+}
+
+// Détection Path Traversal
+if (detect_path_traversal()) {
+    log_to_collector('Path Traversal', 'HIGH', ['payload' => json_encode($_REQUEST)]);
+}
+
+// Détection DDoS
+$ddos_severity = detect_ddos();
+if ($ddos_severity) {
+    log_to_collector('DDoS', $ddos_severity, ['rps' => 'high']);
+}
+
+// Détection User Agent suspect
+if (detect_suspicious_user_agent()) {
+    log_to_collector('Suspicious User Agent', 'MEDIUM', ['user_agent' => $_SERVER['HTTP_USER_AGENT'] ?? '']);
+}
+
+// Collecter la page normalement
+collecte_page_view(basename(__FILE__, '.php'));
+
+// ... reste du code inchangé ...
+
 
 // Vérifier si le code et l'utilisateur temporaire existent
 if (!isset($_SESSION['verification_code']) || !isset($_SESSION['user_temp'])) {
@@ -63,19 +98,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 'ip' => $_SERVER['REMOTE_ADDR'] ?? 'unknown'
             ]);
         } 
-        // Code correct--------------------------------------------------------------------------------------------------------------------
+        // Code correct
         else {
             // Récupérer les données utilisateur temporaires
             $user_data = $_SESSION['user_temp'];
-            
-            
             
             // Connecter l'utilisateur
             $_SESSION['id'] = $user_data['id'];
             $_SESSION['nom_proprietaire'] = $user_data['nom_proprietaire'];
             $_SESSION['prenom_proprietaire'] = $user_data['prenom_proprietaire'];
             $_SESSION['email'] = $user_data['email'];
-            
             
             // Vérifier si l'utilisateur a déjà un compte bancaire
             $check_compte = $pdo->prepare("SELECT id_compte FROM compte WHERE id_user = ?");
@@ -103,24 +135,47 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 }
                 
                 // Insérer le nouveau compte
-                $sql_compte = $pdo->prepare("INSERT INTO compte (id_compte,id_user, RIB, solde) VALUES (Null,?, ?, ?)");
-                if ($sql_compte->execute([$_SESSION['id']],$RIB,$solde)) {
+                $sql_compte = $pdo->prepare("INSERT INTO compte (id_compte, id_user, RIB, solde) VALUES (NULL, ?, ?, ?)");
+                // ✅ CORRECTION: Un seul tableau avec tous les paramètres
+                if ($sql_compte->execute([$_SESSION['id'], $RIB, $solde])) {
                     $compte_id = $pdo->lastInsertId();
-                
-                     }
+                    
+                    // Vérifier si l'utilisateur a déjà une carte bancaire
+                    $check_carte = $pdo->prepare("SELECT id_carte FROM cartes WHERE id_compte = ?");
+                    $check_carte->execute([$compte_id]);
+                    $carte_existant = $check_carte->fetch();
+                    
+                    // Si pas de carte, en créer une
+                    if (!$carte_existant) {
+                        $titulaire = trim($_SESSION['prenom_proprietaire'] . ' ' . $_SESSION['nom_proprietaire']);
+                        $numero_carte = sprintf("%04d %04d %04d %04d",
+                            rand(1000, 9999),
+                            rand(1000, 9999),
+                            rand(1000, 9999),
+                            rand(1000, 9999)
+                        );
+                        $mois = str_pad(rand(1, 12), 2, '0', STR_PAD_LEFT);
+                        $annee = date('y') + 5;
+                        $date_exp = $mois . '/' . $annee;
+                        $type_carte = (rand(0, 1) ? 'Visa' : 'Mastercard');
+                        
+                        $sql_carte = $pdo->prepare("INSERT INTO cartes (id_carte, id_compte, numero_carte, date_exp, titulaire, type_carte) VALUES (NULL, ?, ?, ?, ?, ?)");
+                        $sql_carte->execute([$compte_id, $numero_carte, $date_exp, $titulaire, $type_carte]);
+                    }
                 } else {
                     log_security('ACCOUNT_CREATION_FAILED', ['user_id' => $_SESSION['id']]);
-                } 
+                }
+            } else {
+                // L'utilisateur a déjà un compte, on récupère son id_compte
+                $compte_id = $compte_existant['id_compte'];
                 
-                    
                 // Vérifier si l'utilisateur a déjà une carte bancaire
                 $check_carte = $pdo->prepare("SELECT id_carte FROM cartes WHERE id_compte = ?");
                 $check_carte->execute([$compte_id]);
                 $carte_existant = $check_carte->fetch();
                 
-                // Si pas de compte, en créer un
+                // Si pas de carte, en créer une
                 if (!$carte_existant) {
-                // Créer une carte bancaire associée à ce compte +++++++++++++
                     $titulaire = trim($_SESSION['prenom_proprietaire'] . ' ' . $_SESSION['nom_proprietaire']);
                     $numero_carte = sprintf("%04d %04d %04d %04d",
                         rand(1000, 9999),
@@ -133,14 +188,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     $date_exp = $mois . '/' . $annee;
                     $type_carte = (rand(0, 1) ? 'Visa' : 'Mastercard');
                     
-                     $compte_id = $compte_existant['id_compte'];
-
-                    $sql_carte = $pdo->prepare("INSERT INTO cartes (id_carte,id_compte, numero_carte, date_exp, titulaire, type_carte) VALUES (Null,?, ?, ?, ?, ?)");
-                    $sql_carte->execute([$compte_id, $numero_carte, $date_exp, $titulaire, $type_carte]); 
-            } else {
-                // L'utilisateur a déjà un compte, on récupère son id_compte (si besoin ailleurs)
-                $compte_id = $compte_existant['id_compte'];
-                // Pas de création de carte supplémentaire
+                    $sql_carte = $pdo->prepare("INSERT INTO cartes (id_carte, id_compte, numero_carte, date_exp, titulaire, type_carte) VALUES (NULL, ?, ?, ?, ?, ?)");
+                    $sql_carte->execute([$compte_id, $numero_carte, $date_exp, $titulaire, $type_carte]);
+                }
             }
             
             // Nettoyer les données temporaires de session
